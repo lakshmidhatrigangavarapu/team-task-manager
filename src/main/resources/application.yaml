@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: team-task-manager
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/taskmanagerdb}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:quadrix_pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+server:
+  port: ${PORT:8080}
+
+jwt:
+  secret: ${JWT_SECRET:dGVhbS10YXNrLW1hbmFnZXItc2VjcmV0LWtleS1mb3Itand0LXRva2VuLWdlbmVyYXRpb24tMjAyNA==}
+  expiration: ${JWT_EXPIRATION:86400000}
