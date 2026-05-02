@@ -13,9 +13,9 @@ A full-stack web application for team project and task management with role-base
 ## Tech Stack
 
 - **Backend**: Java 21, Spring Boot 3.5, Spring Security, Spring Data JPA
-- **Database**: PostgreSQL (production) / H2 (development)
+- **Database**: PostgreSQL (application runtime), H2 (tests)
 - **Authentication**: JWT (JSON Web Tokens)
-- **Frontend**: Vanilla HTML/CSS/JavaScript (Single Page Application)
+- **Frontend**: React 18 (CDN, UMD) + Material UI 5 + Babel Standalone + Chart.js 4
 - **API Docs**: Swagger UI (SpringDoc OpenAPI)
 
 ## API Endpoints
@@ -52,7 +52,12 @@ cd team-task-manager
 ./mvnw spring-boot:run
 ```
 
-The app runs at `http://localhost:8080` with an in-memory H2 database by default.
+The app runs at `http://localhost:8080`.
+
+By default, the app uses PostgreSQL from `application.yaml`:
+- URL: `jdbc:postgresql://localhost:5432/taskmanagerdb`
+- Username: `postgres`
+- Password: `quadrix_pass`
 
 ## Deployment (Railway)
 
@@ -63,8 +68,6 @@ The app runs at `http://localhost:8080` with an in-memory H2 database by default
 | `DATABASE_URL` | `jdbc:postgresql://<host>:<port>/<db>` |
 | `DATABASE_USERNAME` | Your PostgreSQL username |
 | `DATABASE_PASSWORD` | Your PostgreSQL password |
-| `DATABASE_DRIVER` | `org.postgresql.Driver` |
-| `HIBERNATE_DIALECT` | `org.hibernate.dialect.PostgreSQLDialect` |
 | `JWT_SECRET` | Base64-encoded secret key (min 256 bits) |
 | `JWT_EXPIRATION` | `86400000` (24 hours) |
 | `PORT` | `8080` |
@@ -80,5 +83,4 @@ The app runs at `http://localhost:8080` with an in-memory H2 database by default
 ## Live URL
 
 team-task-manager-production-cfa2.up.railway.app
-
 
