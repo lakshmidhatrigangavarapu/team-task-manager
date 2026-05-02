@@ -79,8 +79,6 @@ The app runs at `http://localhost:8080` with an in-memory H2 database by default
 
 ## Live URL
 
-_To be updated after deployment_
+team-task-manager-production-cfa2.up.railway.app
 
-## Demo Video
 
-_To be recorded (2-5 min walkthrough)_
